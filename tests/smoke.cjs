@@ -49,6 +49,7 @@ run('writeDesk()');ids.get('replyText').value='A small note';ids.get('replySend'
 run('timeCapsule()');ids.get('capsuleText').value='A private future note 71942';ids.get('capsuleDate').value='2099-02-14';ids.get('sealCapsule').click();assert.match(ids.get('capsuleList').innerHTML,/Sleeping until/);
 run('designStamp()');ids.get('stampLabel').value='Always';ids.get('stampIcon').value='♡';ids.get('stampColor').value='#cbb0e8';ids.get('collectStamp').click();assert.equal(run('data.customStamps[0].label'),'Always');
 run('calendar()');ids.get('modalContent').querySelectorAll('[data-date]')[0].click();assert.equal(run('data.dates[0]'),0);
+run('catModal(); petCat(); petCat(); petCat(); petCat(); petCat()');assert.equal(run('data.catPets'),5);assert.ok(run("data.stamps.includes('cat')"));
 run('missingGame(); closeModal(); letterList(); closeModal(); memories(); closeModal(); writeDesk(); closeModal(); missingGame()');assert.equal(run('data.clues.length'),3);assert.match(ids.get('modalContent').innerHTML,/missing letter is found/);
 run('sortGame()');
 for(let i=0;i<12;i++){let color=ids.get('sortPrompt').textContent.split(' ').at(-1).replace('.','');ids.get('modalContent').querySelectorAll('[data-sort]')[['lavender','blush','sage'].indexOf(color)].click()}
@@ -61,4 +62,4 @@ assert.ok(exported.includes('Personalized \\u003clove\\u003e \\u0026 care.'));
 assert.doesNotMatch(exported,/A small note/);assert.doesNotMatch(exported,/A private future note 71942/);
 new Function(exported.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert.ok(JSON.parse(store.get('post-office-of-us-v1')).opened.length===12);
-console.log('PASS: init, welcome, locked cabinet, opening all letters, deduplication, envelope surprise, final letter, replies, time capsule, custom stamps, dates, clues, mail sorting, persisted state, personalized export, and export privacy.');
+console.log('PASS: init, welcome, locked cabinet, opening all letters, deduplication, envelope surprise, final letter, replies, time capsule, custom stamps, dates, cat pets, clues, mail sorting, persisted state, personalized export, and export privacy.');

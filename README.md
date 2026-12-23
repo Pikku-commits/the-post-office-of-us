@@ -2,6 +2,8 @@
 
 > Somewhere between your heart and mine.
 
+**[Open the live gift](https://pikku-commits.github.io/the-post-office-of-us/)**
+
 A pastel lavender, storybook-style Valentine's Day browser gift. Visit a tiny post office under the stars, meet Bushu the cat postmaster, and discover a year's worth of little reminders that you're loved.
 
 ## Open the gift
@@ -80,6 +82,10 @@ For a complete visual acceptance test in a modern browser:
 - Wait for the cat thief and click it. Pet Bushu five times.
 - Turn sound on/off, and test the telephone with a small recording you own.
 - Personalize one letter and export the gift. Open the exported copy and check that it has your personalized content but begins with zero opened letters.
+
+## Live acceptance checks
+
+On December 23, 2026 the deployed site was exercised in desktop Chrome: the doorbell, all twelve letters, hidden postcard, final letter, all five mini-games, all 23 official stamps, custom stamp creation, cat thief, replies, capsules, date wishlist, upload previews, uploaded audio playback controls, persistence, personalized HTML download and backup restore. The exported HTML and backup payloads were checked for correctness and privacy. Browser-provided text-to-speech, native sharing, and mobile-device behavior depend on browser capabilities; the full physical mobile / audio-listening experience was not independently verified.
 
 ## Notes
 
